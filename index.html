@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMI Calculator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f0f0;
+        }
+        .container {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        input {
+            margin: 10px;
+            padding: 8px;
+            width: 200px;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        #result {
+            margin-top: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>BMI Calculator</h2>
+        <div>
+            <label for="weight">Weight (kg):</label><br>
+            <input type="number" id="weight" placeholder="Enter weight in kg" step="0.1" required>
+        </div>
+        <div>
+            <label for="height">Height (cm):</label><br>
+            <input type="number" id="height" placeholder="Enter height in cm" step="0.1" required>
+        </div>
+        <button onclick="calculateBMI()">Calculate BMI</button>
+        <div id="result"></div>
+    </div>
+
+    <script>
+        function calculateBMI() {
+            const weight = parseFloat(document.getElementById('weight').value);
+            const height = parseFloat(document.getElementById('height').value) / 100; // Convert cm to meters
+            const resultDiv = document.getElementById('result');
+
+            if (isNaN(weight) || isNaN(height) || weight <= 0 || height <= 0) {
+                resultDiv.innerHTML = "Please enter valid weight and height values.";
+                return;
+            }
+
+            const bmi = weight / (height * height);
+            let status;
+
+            if (bmi < 18) {
+                status = "Underweight";
+            } else if (bmi >= 18 && bmi < 25) {
+                status = "Normal";
+            } else if (bmi >= 25 && bmi < 30) {
+                status = "Overweight";
+            } else {
+                status = "Obese";
+            }
+
+            resultDiv.innerHTML = `Your BMI is ${bmi.toFixed(2)} - Status: ${status}`;
+        }
+    </script>
+</body>
+</html>
